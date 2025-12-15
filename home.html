@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KELOMPOK 2</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+TC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <a href="#" id="nav-home">
+          <img src="logo.png" alt="Logo Brand" class="brand-logo">
+        </a>
+        </a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#" id="nav-home-link">Beranda</a></li>
+        <li class="dropdown-menu">
+          <a href="#" id="nav-category-link">Kategori ▼</a>
+          <ul class="dropdown-content">
+            <li><a href="#" data-category="ilmu-pengetahuan">Ilmu Pengetahuan</a></li>
+            <li><a href="#" data-category="novel">Novel</a></li>
+            <li><a href="#" data-category="tata-boga">Tata Boga</a></li>
+            <li><a href="#" data-category="teknologi">Teknologi</a></li>
+            <li><a href="#" data-category="kamus">Kamus</a></li>
+            <li><a href="#" data-category="sejarah">Sejarah</a></li>
+          </ul>
+        </li>
+       <li class="search-nav">
+          <form id="search-form">
+            <input type="text" id="search-input" placeholder="Cari Judul Buku..." />
+            <button type="submit" id="search-btn">Cari</button>
+          </form>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main id="main-wrap">
+    <!-- BERANDA -->
+    <section id="home" class="content-section">
+      <div class="container">
+        <div class="content-column">
+          <header class="page-header">
+            <h1>Halaman Utama</h1>
+            <p class="subtitle">Baca buku hari ini! Membaca bisa membuatmu bijaksana. Membaca bisa membuatmu lebih bahagia. Membaca dapat mengubah hidupmu.</p>
+          </header>
+
+        <div class="filter-card widget filter-top-content"> 
+        <div class="filter-buttons">
+          <button class="filter-btn" data-filter="teratas">Buku Teratas</button>
+          <button class="filter-btn" data-filter="terbaru">Terbaru</button>
+          <button class="filter-btn" data-filter="populer">Paling Sering Dibaca</button>
+          <button class="filter-btn" data-filter="rekomendasi">Rekomendasi</button>
+          <button class="filter-btn reset-btn" data-filter="all">Tampilkan Semua</button>
+        </div>
+      </div>
+
+          <div class="layout-options">
+            <button id="layout-list" class="layout-btn active" data-layout="list">
+                <img src="grid.png" alt="List View" class="layout-icon"> 
+            </button>
+            <button id="layout-grid" class="layout-btn" data-layout="grid">
+                <img src="list.png" alt="Grid View" class="layout-icon">
+            </button>
+          </div>
+          <div id="posts-list" class="posts-list"></div>
+        </div>
+          <div id="posts-list" class="posts-list"></div>
+        </div>
+
+        
+      </div>
+    </section>
+
+    <!-- DETAIL POST -->
+    <section id="post-detail" class="content-section hidden">
+      <div class="container single-post">
+        <div class="content-column">
+          <button id="back-to-list" class="btn-back">&larr; Kembali</button>
+          <article id="post-article">
+            <h2 id="post-title"></h2>
+            <p class="post-meta" id="post-meta"></p>
+            <img id="post-image" src="" alt="" class="post-image">
+            <div class="book-info-box">
+                <h3 style="margin-bottom: 10px;">Sinopsis</h3>
+                <p id="post-synopsis" class="synopsis-text"></p>
+                
+                <h3 style="margin-top: 20px; margin-bottom: 10px;">Detail Buku</h3>
+                <table class="book-detail-table">
+                    <tr>
+                        <th>Pengarang</th>
+                        <td id="post-author"></td>
+                    </tr>
+                    <tr>
+                        <th>Penerbit</th>
+                        <td id="post-publisher"></td>
+                    </tr>
+                    <tr>
+                        <th>Tahun Terbit</th>
+                        <td id="post-year"></td>
+                    </tr>
+                    <tr>
+                        <th>Tebal Buku</th>
+                        <td id="post-pages"></td>
+                    </tr>
+                </table>
+            </div>
+            <img id="post-image" src="" alt="" class="post-image">
+            <div id="post-content" class="post-content"></div>
+            <div class="button-center-post" style="margin-top: 30px;">
+            <a href="#" id="read-book-btn" target="_blank" class="read-btn">
+                Baca Buku Lengkap
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+  <footer id="site-footer">
+    <div class="footer-inner">
+      <p>© <span id="footer-year"></span> Maju Pertama e-library website.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+

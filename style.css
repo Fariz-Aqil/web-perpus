@@ -1,0 +1,963 @@
+/* RESET DASAR */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "WDXL Lubrifont TC", sans-serif;
+  letter-spacing: 3px;
+  line-height: 1.6;
+  background-color: #a5a3a3;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  font-size: 18px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* INTRO SCREEN */
+#intro-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-image: url(web.png);
+  background-size: cover;
+  background-position: center;
+  color: #2c2c2c;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 1s ease;
+  z-index: 999;
+  text-align: center;
+}
+
+#intro-screen h1 {
+  font-size: 7rem;
+  white-space: nowrap;
+  border-right: 5px solid #2c2c2c;
+  overflow: hidden;
+  width: 0;
+  animation: typing 2.5s steps(20, end) forwards, blink 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 13ch; }
+}
+
+@keyframes blink {
+  from, to { border-color: transparent; }
+  50% { border-color: #2c2c2c; }
+}
+
+#START-btn {
+  margin-top: 20px;
+  padding: 12px 30px;
+  font-size: 1.5rem;
+  background: transparent;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  outline: none;
+  border: none;  
+}
+
+#START-btn:hover {
+  background: #2c2c2c;
+  color: #fff;
+}
+
+/* NAVBAR */
+#navbar {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  z-index: 1000;
+}
+
+#navbar .nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+}
+
+.brand-logo {
+  width: auto;
+  max-height: 50px;
+}
+
+#navbar .nav-links {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+#navbar .nav-links a {
+  text-decoration: none;
+  color: #111;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1.25rem;
+  transition: all 0.3s ease;
+}
+
+#navbar .nav-links a:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+
+/* Atur posisi menu utama agar dropdown dapat menggunakan posisi relatif */
+.nav-links .dropdown-menu {
+  position: relative;
+  display: inline-block; /* Pastikan hanya menempati ruang yang diperlukan */
+}
+
+/* Sembunyikan dan beri gaya pada konten dropdown */
+.dropdown-content {
+  display: none; /* Sembunyikan secara default */
+  position: absolute;
+  top: 100%; /* Turun di bawah link utama */
+  left: 0;
+  min-width: 200px; /* Lebar minimum menu */
+  background-color: #ffffff; /* Latar belakang gelap */
+  border: none;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 10; /* Pastikan di atas konten lain */
+  list-style: none;
+  padding: 5px 0;
+}
+
+/* Gaya untuk setiap item di dropdown */
+.dropdown-content li a {
+  color: white; /* Teks putih */
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block; /* Agar satu baris penuh bisa diklik */
+  text-align: left;
+  /* Hapus letter-spacing yang berlebihan di sini jika mengganggu */
+  letter-spacing: normal; 
+}
+
+/* Efek hover pada item dropdown */
+.dropdown-content li a:hover {
+  background-color: #575757; /* Warna latar saat di-hover */
+}
+
+/* Tampilkan dropdown saat menu induk di-hover */
+.dropdown-menu:hover .dropdown-content {
+  display: block;
+}
+
+/* style.css */
+/* Menambahkan indikator visual bahwa kartu bisa diklik */
+.post-card.clickable {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-card.clickable:hover {
+    box-shadow: 0 8px 25px rgba(12, 12, 12, 0.15); /* Bayangan sedikit lebih besar saat hover */
+    transform: translateY(-2px); /* Efek terangkat sedikit */
+}
+
+/* 1. Menengahkan Tombol */
+.button-center-post {
+    text-align: center; /* Ini yang menengahkan elemen di dalamnya */
+    padding: 20px 0;
+}
+
+/* 2. Gaya Dasar Tombol (Modifikasi .read-btn untuk Tampilan Utama) */
+.read-btn {
+    display: inline-block;
+    padding: 14px 30px; /* Ukuran yang lebih besar */
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 700;
+    
+    /* Ganti background/border default */
+    background-color: #4a4a4a; /* Warna background gelap */
+    color: #ffffff; /* Teks putih */
+    border: 2px solid #4a4a4a; /* Border solid */
+    
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Menambah kedalaman */
+}
+
+/* 3. Efek Hover */
+.read-btn:hover {
+    background-color: #2c2c2c; /* Lebih gelap saat di-hover */
+    border-color: #2c2c2c;
+    color: #fff;
+    transform: translateY(-1px); /* Efek sedikit terangkat */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Tambahan: Pastikan tombol kembali (back-to-list) memiliki gaya yang baik */
+#back-to-list {
+    background: transparent;
+    border: 1px solid #ccc;
+    padding: 8px 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    font-weight: 600;
+}
+#back-to-list:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Tambahan: Responsif untuk Mobile */
+@media (max-width: 768px) {
+  /* Di mobile, dropdown harus ditampilkan dalam tata letak kolom */
+  .nav-links .dropdown-menu {
+    width: 100%;
+  }
+  .dropdown-content {
+    position: static; /* Hilangkan posisi absolut di mobile */
+    min-width: auto;
+    width: 100%;
+    margin-left: 20px; /* Tambahkan indentasi untuk item dropdown */
+    background-color: transparent; /* Transparan agar menyatu dengan navbar mobile */
+    border: none;
+    box-shadow: none;
+  }
+  .dropdown-content li a {
+    padding: 8px 16px;
+    font-size: 0.9em;
+  }
+}
+
+/* LAYOUT */
+#main-wrap {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 24px 60px;
+}
+
+.container {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.content-column {
+  flex: 1 1 640px;
+  min-width: 260px;
+}
+
+.sidebar {
+  width: 320px;
+  flex: 0 0 320px;
+}
+
+.layout-options {
+    text-align: right; 
+    margin-bottom: 25px;
+    display: flex; /* Tambahkan ini agar tombol sejajar */
+    justify-content: flex-end; /* Posisikan tombol di kanan */
+}
+
+.layout-btn {
+    /* Kecilkan padding karena sudah ada ikon */
+    padding: 8px; 
+    width: 45px; /* Tetapkan lebar dan tinggi agar ikon terlihat kotak */
+    height: 45px;
+    margin-left: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px; /* Sedikit lebih melengkung */
+    background-color: #fff;
+    color: #555;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex; /* Untuk menengahkan ikon */
+    align-items: center;
+    justify-content: center;
+}
+
+.layout-btn:hover {
+    background-color: #eee;
+}
+
+/* Gaya untuk tombol yang sedang aktif */
+.layout-btn.active {
+    background-color: #2c2c2c;
+    color: #fff;
+    border-color: #2c2c2c;
+}
+
+/* GAYA KHUSUS UNTUK IKON DI DALAM TOMBOL */
+.layout-icon {
+    width: 100%; /* Ikon mengisi tombol */
+    height: 100%;
+    max-width: 25px; /* Batasi ukuran visual ikon */
+    max-height: 25px;
+    object-fit: contain;
+    /* Invert warna ikon saat tombol aktif (hanya jika ikon Anda gelap) */
+    filter: invert(0%); 
+}
+
+/* Ubah warna ikon menjadi putih saat tombol aktif */
+.layout-btn.active .layout-icon {
+    filter: invert(100%); 
+}
+
+/* Gaya untuk tombol yang sedang aktif */
+.layout-btn.active {
+    background-color: #2c2c2c;
+    color: #fff;
+    border-color: #2c2c2c;
+}
+
+/* HEADER */
+.page-header {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 50px 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 40px;
+}
+
+.page-header h1 {
+  font-size: 2.6rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.page-header .subtitle {
+  font-size: 1.2rem;
+  font-weight: normal;
+}
+
+/* POSTS */
+.posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.post-card {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 6px 18px rgba(12, 12, 12, 0.05);
+}
+
+.post-card img {
+  width: 100%;
+  max-width: 190px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.post-card .post-body {
+  flex: 1;
+}
+
+.post-card h3 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.post-card .post-meta {
+  color: #777;
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+}
+
+.post-card p.summary {
+  color: #444;
+  margin-bottom: 16px;
+  font-size: 1.3rem;
+}
+
+.post-card .read-btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.post-card .read-btn:hover {
+  background-color: rgba(0, 0, 0, 0.07);
+}
+
+/* --- TATA LETAK GRID BUKU --- */
+
+/* Default: .posts-list (Tampilan List) sudah disetel flex-direction: column */
+
+/* --- TATA LETAK GRID BUKU (FINAL FIX: Menggunakan GRID pada Parent) --- */
+
+.posts-list.posts-grid {
+    display: grid;
+    /* Membuat kolom responsif: minimal 300px, selebihnya 1fr (mengisi ruang) */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 25px; /* Jarak antar kartu */
+    
+    /* Tambahan opsional: Untuk menengahkan Grid itu sendiri jika container utama lebih lebar */
+    justify-content: center; 
+    
+    width: 100%; 
+    padding: 0;
+    margin: 0;
+}
+
+/* 1. CONTAINER KARTU (POST-CARD) */
+.posts-list.posts-grid .post-card {
+    /* Batas lebar kartu diatur oleh Grid, tetapi kita tambahkan Flexbox untuk centering item internal */
+    
+    /* Gunakan Flexbox internal untuk centering item anak (Gambar dan Teks) */
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; /* <<< KUNCI: Meratakan item anak (termasuk Judul/Pengarang) di tengah horizontal */
+    
+    /* Gaya visual dan padding */
+    padding: 18px; 
+    margin: 0; 
+    text-align: center; /* Warisan untuk teks */
+}
+
+/* 2. GAMBAR SAMPUL */
+.posts-list.posts-grid .post-card img {
+    max-width: 100%;
+    max-height: 200px;
+    margin: 0 auto 15px auto; /* Margin auto untuk centering gambar */
+    width: auto; 
+}
+
+/* 3. CONTAINER TEKS (POST-BODY) */
+.posts-list.posts-grid .post-card .post-body {
+    padding: 0; 
+    width: 100%; /* Memastikan post-body mengambil lebar penuh kartu */
+    text-align: center; /* Pewarisan alignment teks */
+    margin: 0;
+}
+
+/* 4. JUDUL BUKU (H3) dan PENGARANG (POST-META) */
+.posts-list.posts-grid .post-card h3,
+.posts-list.posts-grid .post-card .post-meta {
+    /* Override: Pastikan mereka merespons text-align: center dari parent */
+    width: auto;
+    max-width: 100%; 
+    margin: 5px auto; /* Margin auto membantu centering pada elemen block */
+    
+    text-align: center; /* PENTING: Memaksa teks di dalamnya rata tengah */
+}
+
+.posts-list.posts-grid .post-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-top: 10px;
+}
+.posts-list.posts-grid .post-card .post-meta {
+    font-size: 1.05rem;
+}
+
+/* 5. Sembunyikan Ringkasan di Grid */
+.posts-list.posts-grid .post-card p.summary {
+    display: none; 
+}
+
+/* SINGLE POST */
+.single-post #post-article {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(12, 12, 12, 0.05);
+}
+
+.indent-paragraph {
+  text-indent: 2em;
+  text-align: justify;
+}
+
+#post-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.post-meta {
+  color: #777;
+  margin-bottom: 16px;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.post-image {
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+  object-fit: cover;
+  margin: 16px 0;
+  border-radius: 10px;
+}
+
+.post-content {
+  font-size: 1.3rem;
+  line-height: 1.8; /* Meningkatkan keterbacaan teks panjang */
+  word-wrap: break-word; /* Memastikan kata yang sangat panjang dipotong */
+  overflow-wrap: break-word;
+  text-align: justify; /* Meratakan teks kiri dan kanan agar rapi */
+}
+
+/* Merapikan paragraf yang memiliki indentasi */
+.post-content .indent-paragraph {
+    text-indent: 2em;
+    text-align: justify;
+}
+
+/* --- GAYA METADATA BUKU DI HALAMAN DETAIL --- */
+
+.book-info-box {
+    padding: 15px 0;
+    margin-bottom: 25px;
+    border-bottom: 1px dashed #ccc; /* Pemisah visual */
+}
+
+.synopsis-text {
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    text-align: justify;
+    padding-left: 10px;
+    border-left: 3px solid #ccc;
+    margin-bottom: 20px;
+}
+
+.book-detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.book-detail-table th, .book-detail-table td {
+    padding: 8px 0;
+}
+
+.book-detail-table th {
+    text-align: left;
+    width: 30%; /* Kolom judul/label lebih sempit */
+    font-weight: 600;
+    color: #555;
+}
+
+.book-detail-table td {
+    text-align: left;
+    font-weight: 400;
+    color: #222;
+}
+
+.book-detail-table tr:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.03); /* Garis selang-seling */
+}
+
+
+/* supaya daftar nama tetap rapi */
+#anggota ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+
+/* === Pencarian SECTION === */
+.search-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#search-form {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    overflow: hidden; /* agar border radius terlihat rapi */
+    background-color: white;
+}
+
+#search-input {
+    padding: 8px 12px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    width: 200px; /* Lebar input */
+    background-color: transparent;
+    letter-spacing: normal; /* Normalisasi spacing pada input */
+}
+
+#search-btn {
+    padding: 8px 15px;
+    background-color: #2c2c2c; /* Warna tombol sesuai tema gelap */
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+#search-btn:hover {
+    background-color: #555;
+}
+
+/* Responsif: Di mobile, input bisa penuh */
+@media (max-width: 768px) {
+    .search-nav {
+        width: 100%;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    #search-form {
+        width: 100%;
+        border-radius: 6px;
+    }
+    #search-input {
+        flex-grow: 1;
+        width: auto;
+    }
+}
+
+/* SIDEBAR */
+/* --- GAYA FILTER CARD BARU (Menggantikan Profile Card) --- */
+
+/* --- GAYA FILTER CARD DI ATAS KONTEN (PENYESUAIAN) --- */
+
+.filter-card.filter-top-content {
+    /* Gaya untuk kotak pembungkus filter (background putih, shadow) */
+    background-color: rgba(255, 255, 255, 0.85); /* background yang sama dengan post/header */
+    backdrop-filter: blur(8px);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    
+    padding: 25px; /* Pastikan padding cukup luas */
+    margin-bottom: 25px;
+}
+
+.filter-card h3 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.filter-card .subtitle {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.filter-card.filter-top-content .filter-buttons {
+    display: flex;
+    flex-direction: row; 
+    flex-wrap: wrap;     
+    gap: 12px; /* Jarak antar tombol */
+    margin-top: 10px;
+}
+
+/* --- GAYA KHUSUS UNTUK TOMBOL FILTER (.filter-btn) --- */
+
+.filter-btn {
+    /* Reset properti flex/width agar rapi */
+    flex: 1 1 auto; 
+    width: auto;
+    
+    padding: 10px 18px;
+    border: 2px solid #2c2c2c; /* Border tebal seperti outline pada gambar */
+    border-radius: 10px; /* Sudut lebih membulat */
+    
+    background-color: transparent; /* Default: background transparan */
+    color: #2c2c2c; /* Warna teks gelap */
+    
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: normal;
+    box-shadow: none;
+}
+
+.filter-btn:hover {
+    background-color: #2c2c2c; /* Background jadi gelap saat hover */
+    color: #fff; /* Teks jadi putih saat hover */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); /* Tambahkan sedikit shadow */
+}
+
+/* Gaya khusus untuk tombol yang aktif (sudah diklik) */
+.filter-btn.active {
+    background-color: #2c2c2c;
+    color: #fff;
+    border-color: #2c2c2c;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.filter-btn.reset-btn {
+    /* Tombol Tampilkan Semua/Reset */
+    border: 1px dashed #777; /* Border dashed/titik-titik */
+    color: #777;
+    background-color: transparent;
+    font-weight: 600;
+}
+
+.filter-btn.reset-btn:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: #333;
+    border-color: #333;
+    box-shadow: none;
+}
+/* FOOTER */
+#site-footer {
+  margin-top: 50px;
+  padding: 26px 0;
+  text-align: center;
+  color: #666;
+  font-size: 1.05rem;
+}
+
+/* ANIMASI SLIDE */
+.hidden { display: none; }
+.slide-in-right { animation: slideInRight 0.45s ease forwards; }
+.slide-in-left { animation: slideInLeft 0.45s ease forwards; }
+.slide-out-left { animation: slideOutLeft 0.45s ease forwards; }
+.slide-out-right { animation: slideOutRight 0.45s ease forwards; }
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideOutLeft {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-30px); }
+}
+@keyframes slideOutRight {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(30px); }
+}
+
+/* === RESPONSIVE === */
+
+/* Tablet */
+@media (max-width: 900px) {
+  body { font-size: 17px; }
+  .container { flex-direction: column; }
+  .sidebar { width: 100%; }
+  .post-card { flex-direction: column; }
+  .post-card img { max-width: 100%; }
+  .page-header h1 { font-size: 2rem; }
+  #post-title { font-size: 1.8rem; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  #navbar .nav-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 18px;
+  }
+
+  #navbar .nav-links {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  #navbar .nav-links a {
+    width: 100%;
+    text-align: left;
+    font-size: 1rem;
+  }
+
+  .sidebar {
+    display: none; /* 🔹 disembunyikan di HP */
+  }
+
+  .page-header {
+    padding: 30px 15px;
+  }
+
+  #intro-screen h1 {
+    font-size: 3rem;
+  }
+
+  #START-btn {
+    font-size: 1.2rem;
+    padding: 10px 24px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  /* ... (Aturan 768px lainnya) ... */
+ 
+  
+    /* ... (Aturan lain yang sudah ada) ... */
+    
+    /* PENTING: Mengubah Sinopsis ke Mode Scroll */
+    .synopsis-text {
+        max-height: 200px;         /* Batasi tinggi sinopsis, misalnya 200px */
+        overflow-y: auto;          /* Aktifkan scroll vertikal jika konten lebih dari 200px */
+        padding-right: 10px;       /* Tambahkan padding agar teks tidak menempel di scrollbar */
+        margin-bottom: 20px;
+    }
+    
+    /* PENTING: Mengubah Konten Utama ke Mode Scroll */
+    .post-content {
+        max-height: 400px;         /* Batasi tinggi konten, misalnya 400px */
+        overflow-y: auto;          /* Aktifkan scroll vertikal jika konten lebih dari 400px */
+        padding-right: 10px;       /* Tambahkan padding agar teks tidak menempel di scrollbar */
+        margin-bottom: 20px;
+    }
+    
+    /* ... (Aturan Tabel dan Judul lainnya) ... */
+}
+
+
+/* ----------------------------------------------------------------- */
+/* PENGGABUNGAN: Aturan Tampilan Ponsel Kecil (max-width: 480px) */
+/* ----------------------------------------------------------------- */
+
+@media (max-width: 480px) {
+    /* Aturan Umum Ponsel Kecil */
+    body { 
+        font-size: 13px; 
+    }
+   #intro-screen h1 {
+        /* 1. KUNCI: Batalkan properti yang menyebabkan pemotongan dan animasi */
+        width: auto !important;             /* Biarkan lebar sesuai konten */
+        overflow: visible !important;       /* Pastikan konten tidak disembunyikan */
+        border-right: none !important;      /* Hapus kursor yang berkedip */
+        animation: none !important;         /* Matikan animasi typing */
+        
+        /* 2. Izinkan tulisan pindah baris */
+        white-space: normal !important; 
+        
+        /* 3. Sesuaikan ukuran font agar muat */
+        font-size: 2.2rem !important; /* Ukuran yang lebih kecil untuk mobile */
+        
+        /* 4. Pastikan teks rata tengah dan tidak menempel di tepi */
+        text-align: center;
+        padding: 0 10px; 
+    }
+    #START-btn {
+        width: 80%;
+        font-size: 1rem;
+    }
+
+    /* === ATURAN KHUSUS GRID BUKU (2 KOLOM DI HP) === */
+    .posts-list.posts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); 
+        gap: 8px; 
+        justify-content: center; 
+        margin: 0;
+        padding: 0 5px; 
+    }
+
+    .posts-list.posts-grid .post-card {
+        padding: 6px; 
+        max-width: none; 
+        display: flex; 
+        flex-direction: column; 
+        align-items: center; 
+    }
+    
+    /* Judul dan Pengarang: Dibuat sangat kecil */
+    .posts-list.posts-grid .post-card h3 {
+        font-size: 0.9rem; 
+        margin-top: 3px;
+        margin-bottom: 1px;
+        letter-spacing: normal;
+    }
+    
+    .posts-list.posts-grid .post-card .post-meta {
+        font-size: 0.75rem; 
+    }
+    
+    /* Gambar */
+    .posts-list.posts-grid .post-card img {
+        max-height: 120px; 
+        margin-bottom: 5px;
+    }
+
+
+/* File: style.css */
+
+/* ... di dalam @media (max-width: 480px) */
+
+/* File: style.css */
+
+/* ... (di dalam @media (max-width: 480px) ) ... */
+
+
+    
+    /* ... (Aturan Umum dan Header Post yang sudah diperkecil) ... */
+
+    /* KEMBALIKAN UKURAN FONT SINOPSIS AGAR MUDAH DIBACA */
+    .synopsis-text {
+        max-height: 150px !important;
+        text-align: left;
+         /* Batasi lebih pendek lagi di HP ultra kecil */
+    }
+    .post-content {
+        max-height: 300px !important;
+        text-align: left; /* Batasi lebih pendek lagi di HP ultra kecil */
+    }
+
+    
+    /* --- DETAIL BUKU (TABEL) TETAP KECIL --- */
+    
+    .book-detail-table {
+        font-size: 0.9rem !important; /* Tetap kecil */
+    }
+    
+    .book-detail-table th, .book-detail-table td {
+        padding: 2px 0 !important;
+    }
+    
+    .book-detail-table tr {
+        margin-bottom: 5px !important; 
+    }
+    
+    /* ... (Aturan Gambar Post dan Tombol Kembali lainnya) ... */
+}
